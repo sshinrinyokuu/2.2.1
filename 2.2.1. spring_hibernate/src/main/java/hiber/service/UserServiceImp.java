@@ -18,8 +18,8 @@ public class UserServiceImp implements UserService {
 
     @Transactional
     @Override
-    public void save(User user) {
-        userDao.save(user);
+    public void saveUser(User user) {
+        userDao.saveUser(user);
     }
 
     @Transactional(readOnly = true)
@@ -30,8 +30,8 @@ public class UserServiceImp implements UserService {
 
     @Transactional
     @Override
-    public User findByCar(String model, int series) {
-        return userDao.findByCar(model, series);
+    public User findUserByCar(String model, int series) {
+        return userDao.findUserByCar(model, series);
     }
 
 }

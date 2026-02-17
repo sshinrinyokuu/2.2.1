@@ -5,8 +5,8 @@ import hiber.model.User;
 import java.util.List;
 
 public interface UserService {
-    void save(User user);
+    void saveUser(User user);
     List<User> listUsers();
-    User findByCar(String model, int series);
+    User findUserByCar(String model, int series);
 
 }

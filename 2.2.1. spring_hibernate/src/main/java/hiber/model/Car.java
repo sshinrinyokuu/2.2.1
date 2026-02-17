@@ -9,7 +9,7 @@ public class Car {
     public Car() {
     }
 
-    public Car(String model, int series ) {
+    public Car(String model, int series) {
         this.series = series;
         this.model = model;
     }
@@ -44,6 +44,7 @@ public class Car {
     public void setModel(String model) {
         this.model = model;
     }
+
     public void setId(Long id) {
         this.id = id;
     }

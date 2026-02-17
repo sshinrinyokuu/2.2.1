@@ -15,26 +15,26 @@ public class UserDaoImp implements UserDao {
 
     private final static String SAVE_USER = "SELECT u FROM User u JOIN u.car c WHERE c.model = :model AND c.series = :series";
 
-   @Autowired
-   private SessionFactory sessionFactory;
+    @Autowired
+    private SessionFactory sessionFactory;
 
-   @Override
-   public void save(User user) {
-      sessionFactory.getCurrentSession().save(user);
-   }
+    @Override
+    public void saveUser(User user) {
+        sessionFactory.getCurrentSession().save(user);
+    }
 
-   @Override
-   @SuppressWarnings("unchecked")
-   public List<User> listUsers() {
-      TypedQuery<User> query=sessionFactory.getCurrentSession().createQuery("from User");
-      return query.getResultList();
-   }
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<User> listUsers() {
+        TypedQuery<User> query = sessionFactory.getCurrentSession().createQuery("from User");
+        return query.getResultList();
+    }
 
-   public User findByCar(String model, int series) {
-       Query<User> query = sessionFactory.getCurrentSession().createQuery(SAVE_USER, User.class);
-       query.setParameter("model", model);
-       query.setParameter("series", series);
-       return query.uniqueResult();
-   }
+    public User findUserByCar(String model, int series) {
+        Query<User> query = sessionFactory.getCurrentSession().createQuery(SAVE_USER, User.class);
+        query.setParameter("model", model);
+        query.setParameter("series", series);
+        return query.uniqueResult();
+    }
 
 }
